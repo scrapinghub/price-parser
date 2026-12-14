@@ -391,10 +391,24 @@ def get_decimal_separator(price: str) -> Optional[str]:
     '€'
     >>> get_decimal_separator(".75")
     '.'
+    >>> get_decimal_separator("1,234.567")
+    '.'
+    >>> get_decimal_separator("1.234,567")
+    ','
     """
     m = _search_decimal_sep(price)
     if m:
         return m.group(1)
+    # When a number uses both "." and ",", the one that comes last is the
+    # decimal separator even if 3 digits follow it ("1,234.567"), as long as
+    # it appears only once. A leading separator (".75,333") does not count.
+    number = price.lstrip(".,")
+    last_dot = number.rfind(".")
+    last_comma = number.rfind(",")
+    if last_dot != -1 and last_comma != -1:
+        separator = "." if last_dot > last_comma else ","
+        if number.count(separator) == 1:
+            return separator
     return None
 
 
@@ -428,6 +442,10 @@ def parse_number(
     Decimal('1235.99')
     >>> parse_number("1.235€99")
     Decimal('1235.99')
+    >>> parse_number("1,234,567.890")
+    Decimal('1234567.890')
+    >>> parse_number("1.234.567,890")
+    Decimal('1234567.890')
     >>> parse_number("140.000", decimal_separator=",")
     Decimal('140000')
     >>> parse_number("140.000", decimal_separator=".")

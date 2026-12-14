@@ -86,6 +86,17 @@ PRICE_PARSING_EXAMPLES_BUGS_CAUGHT = [
         decimal_separator=".",
         digit_group_separator=",",
     ),
+    # Both separators present: the last one is the decimal separator even
+    # when 3 digits follow it.
+    Example(None, "1,234,567.890", None, "1,234,567.890", Decimal("1234567.890")),
+    Example(None, "1.234.567,890", None, "1.234.567,890", Decimal("1234567.890")),
+    Example(None, "123,456.789 OMR", "OMR", "123,456.789", Decimal("123456.789")),
+    Example(None, "12.345,678 €", "€", "12.345,678", Decimal("12345.678")),
+    # A single kind of separator followed by 3 digits is still a thousands
+    # separator, and so is a repeated trailing separator.
+    Example(None, "1,234,567", None, "1,234,567", 1234567),
+    Example(None, "1.234.567", None, "1.234.567", 1234567),
+    Example(None, "1,234.567.890", None, "1,234.567.890", 1234567890),
 ]
 
 
