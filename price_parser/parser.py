@@ -317,10 +317,15 @@ def extract_price_text(price: str) -> Optional[str]:
     '1 298,00'
     >>> extract_price_text("$.75")
     '.75'
+    >>> extract_price_text("Rs.39")
+    '39'
     """
     price = re.sub(
         r"\s+", " ", price
     )  # clean initial text from non-breaking and extra spaces
+    # A dot after a currency abbreviation (e.g. "Rs.39") is part of
+    # the abbreviation, not a decimal point.
+    price = re.sub(r"(?<=[^\W\d_])\.(?=\d)", "", price)
 
     if price.count("€") == 1:
         m = re.search(
