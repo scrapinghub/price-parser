@@ -66,6 +66,12 @@ def idfn(val: object) -> str | None:
 
 
 PRICE_PARSING_EXAMPLES_BUGS_CAUGHT = [
+    # A dot after a currency abbreviation is not a decimal point.
+    Example(None, "Rs.39", "Rs", "39", 39),
+    Example(None, "Rs.1299", "Rs", "1299", 1299),
+    Example(None, "kr.39", "kr", "39", 39),
+    Example(None, "руб.39", "руб", "39", 39),
+    Example(None, "Rs.39.90", "Rs", "39.90", 39.90),
     Example(None, "US$:12.99", "US$", "12.99", 12.99),
     Example("GBP", "34.992001", "GBP", "34.992001", 34.992001),
     Example("GBP", "29.1583", "GBP", "29.1583", 29.1583),
