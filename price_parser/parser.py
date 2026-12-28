@@ -317,6 +317,8 @@ def extract_price_text(price: str) -> Optional[str]:
     '1 298,00'
     >>> extract_price_text("$.75")
     '.75'
+    >>> extract_price_text("Rs.39")
+    '39'
     """
     price = re.sub(
         r"\s+", " ", price
@@ -339,7 +341,9 @@ def extract_price_text(price: str) -> Optional[str]:
 
     m = re.search(
         r"""
-        ([.]?\d[\d\s.,']*)   # number, probably with thousand separators
+        ((?:(?<![^\W\d_])[.])?\d[\d\s.,']*)   # number, probably with thousand separators;
+        # a leading dot right after a letter belongs to an abbreviation
+        # such as "Rs." or "kr.", it is not a decimal point
         \s*?                # skip whitespace
         (?:[^%\d]|$)        # capture next symbol - it shouldn't be %
         """,

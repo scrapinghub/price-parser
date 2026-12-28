@@ -311,6 +311,12 @@ PRICE_PARSING_EXAMPLES = [
     Example("$..75", "$..75", "$", ".75", 0.75),
     Example("$.75,333", "$.75,333", "$", ".75,333", 75333),
     Example("$.750.30", "$.750.30", "$", "750.30", 750.30),
+    Example(None, "Rs.39", "Rs", "39", 39),
+    Example(None, "Rs.1299", "Rs", "1299", 1299),
+    Example(None, "kr.39", "kr", "39", 39),
+    Example(None, "Rs. 39", "Rs", "39", 39),
+    Example(None, "Rs.499", "Rs", "499", 499),
+    Example(None, "Rs.39.90", "Rs", "39.90", 39.90),
     Example("i", "i", None, None, None),
 ]
 
