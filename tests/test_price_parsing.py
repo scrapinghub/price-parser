@@ -308,6 +308,11 @@ PRICE_PARSING_EXAMPLES = [
     Example("1\xa0298,00", "1\xa0298,00", None, "1 298,00", 1298.00),
     Example(None, ".75 €", "€", ".75", 0.75),
     Example("$.75", "$.75", "$", ".75", 0.75),
+    # A dot after a currency abbreviation is not a decimal point.
+    Example("Rs.39", "Rs.39", "Rs", "39", 39),
+    Example("Rs.1299", "Rs.1299", "Rs", "1299", 1299),
+    Example("kr.39", "kr.39", "kr", "39", 39),
+    Example("Rs.39.90", "Rs.39.90", "Rs", "39.90", 39.90),
     Example("$..75", "$..75", "$", ".75", 0.75),
     Example("$.75,333", "$.75,333", "$", ".75,333", 75333),
     Example("$.750.30", "$.750.30", "$", "750.30", 750.30),

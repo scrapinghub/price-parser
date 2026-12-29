@@ -339,7 +339,9 @@ def extract_price_text(price: str) -> Optional[str]:
 
     m = re.search(
         r"""
-        ([.]?\d[\d\s.,']*)   # number, probably with thousand separators
+        ((?:(?<!\w)[.])?\d[\d\s.,']*)  # number, probably with thousand
+        # separators; a leading "." is a decimal point only when it does
+        # not follow a letter, as in "Rs.39" (abbreviation dot)
         \s*?                # skip whitespace
         (?:[^%\d]|$)        # capture next symbol - it shouldn't be %
         """,
