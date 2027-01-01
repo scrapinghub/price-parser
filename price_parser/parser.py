@@ -355,7 +355,7 @@ def extract_price_text(price: str) -> Optional[str]:
             if price_text.count(".") == 1
             else price_text.lstrip(",.").strip()
         )
-    if "free" in price.lower():
+    if re.search(r"\bfree\b", price, re.IGNORECASE):
         return "0"
     return None
 

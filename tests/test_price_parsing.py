@@ -66,6 +66,9 @@ def idfn(val: object) -> str | None:
 
 
 PRICE_PARSING_EXAMPLES_BUGS_CAUGHT = [
+    Example(None, "Freezer", None, None, None),
+    Example(None, "Carefree", None, None, None),
+    Example(None, "Price: free!", None, "0", 0),
     Example(None, "US$:12.99", "US$", "12.99", 12.99),
     Example("GBP", "34.992001", "GBP", "34.992001", 34.992001),
     Example("GBP", "29.1583", "GBP", "29.1583", 29.1583),
